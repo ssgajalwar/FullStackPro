@@ -16,6 +16,21 @@ export interface Chapter {
 // but for this simple app it's fine.
 export const chapterList = [
     {
+        title: 'DATA STRUCTURES & ALGORITHMS',
+        iconName: 'BrainCircuit',
+        sections: [
+            { id: 'dsa-arrays', title: '1. Arrays' },
+            { id: 'dsa-strings', title: '2. Strings' },
+            { id: 'dsa-linked', title: '3. Linked Lists' },
+            { id: 'dsa-stacks', title: '4. Stacks & Queues' },
+            { id: 'dsa-hashtables', title: '5. Hash Tables' },
+            { id: 'dsa-trees', title: '6. Trees' },
+            { id: 'dsa-heaps', title: '7. Heaps' },
+            { id: 'dsa-graphs', title: '8. Graphs' },
+            { id: 'dsa-tries', title: '9. Tries' },
+        ]
+    },
+    {
         title: 'PART 1: FOUNDATIONAL',
         iconName: 'Layers',
         sections: [

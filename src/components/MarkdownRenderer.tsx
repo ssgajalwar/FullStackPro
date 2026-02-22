@@ -77,7 +77,55 @@ const options = {
                     {children}
                 </div>
             )
-        }
+        },
+        table: {
+            component: ({ children }: any) => (
+                <div className="my-12 overflow-x-auto rounded-2xl border border-zinc-800 shadow-[0_4px_32px_rgba(0,0,0,0.5)]">
+                    <table className="w-full border-collapse text-sm font-outfit">{children}</table>
+                </div>
+            )
+        },
+        thead: {
+            component: ({ children }: any) => (
+                <thead className="bg-[#ffe300] text-black">{children}</thead>
+            )
+        },
+        tbody: {
+            component: ({ children }: any) => (
+                <tbody className="divide-y divide-zinc-800/60">{children}</tbody>
+            )
+        },
+        tr: {
+            component: ({ children }: any) => (
+                <tr className="even:bg-zinc-900/40 hover:bg-[#ffe300]/5 transition-colors duration-150">{children}</tr>
+            )
+        },
+        th: {
+            component: ({ children }: any) => (
+                <th className="px-6 py-4 text-left font-black text-xs uppercase tracking-[0.12em]">{children}</th>
+            )
+        },
+        td: {
+            component: ({ children }: any) => {
+                // Colour-code Big-O complexity cells
+                const text = String(children ?? '')
+                let cls = 'text-zinc-300'
+                if (/^O\(1\)/.test(text)) cls = 'text-emerald-400 font-bold'
+                else if (/^O\(log/.test(text)) cls = 'text-sky-400 font-bold'
+                else if (/^O\(n\)/.test(text) || /^O\(L\)/.test(text) || /O\(V\+E\)/.test(text)) cls = 'text-yellow-300 font-bold'
+                else if (/^O\(n log/.test(text) || /O\(V\+E\) log/.test(text)) cls = 'text-orange-400 font-bold'
+                else if (/^O\(n²\)|^O\(VE\)|^O\(n×m\)/.test(text)) cls = 'text-red-400 font-bold'
+                else if (/^O\(V³\)/.test(text)) cls = 'text-red-500 font-bold'
+                return (
+                    <td className={`px-6 py-4 font-mono text-sm ${cls}`}>{children}</td>
+                )
+            }
+        },
+        strong: {
+            component: ({ children }: any) => (
+                <strong className="text-white font-black">{children}</strong>
+            )
+        },
     }
 }
 

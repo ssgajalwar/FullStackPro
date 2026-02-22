@@ -1,4 +1,4 @@
-import { ChevronRight, ChevronDown, Layers, Settings, HelpCircle, Code, Database, Sparkles, Box, Cpu } from 'lucide-react'
+import { ChevronRight, ChevronDown, Layers, Settings, HelpCircle, Code, Database, Sparkles, Box, Cpu, BrainCircuit } from 'lucide-react'
 import { useState, ReactNode } from 'react'
 import { cn } from '../lib/utils'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -11,10 +11,11 @@ const IconMap: Record<string, ReactNode> = {
     Cpu: <Cpu size={18} />,
     Sparkles: <Sparkles size={18} />,
     HelpCircle: <HelpCircle size={18} />,
+    BrainCircuit: <BrainCircuit size={18} />,
 }
 
 export default function Sidebar({ activeId, onSelect }: { activeId: string, onSelect: (id: string) => void }) {
-    const [expanded, setExpanded] = useState<Record<string, boolean>>({ 'PART 1: FOUNDATIONAL': true })
+    const [expanded, setExpanded] = useState<Record<string, boolean>>({ 'DATA STRUCTURES & ALGORITHMS': true })
 
     const toggle = (title: string) => {
         setExpanded(prev => ({ ...prev, [title]: !prev[title] }))
